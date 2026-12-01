@@ -13,13 +13,6 @@ statBonus_desc: |
 
   Not retroactive.
 
-methodPlayer_groupName: Method Player
-rolePeriod_name: Role Change Period
-rolePeriod_desc: |
-  How long each role lasts, in game time.
-
-  Changes take effect when the next role timer is scheduled.
-
 msg_summonTurned_1: Your {summon_name} senses your doubt. It has decided to act on it.
 msg_summonTurned_2: "{summon_name} slips your grasp. It does not look pleased."
 msg_summonTurned_3: You feel your hold on {summon_name} fracture. It turns to face you.

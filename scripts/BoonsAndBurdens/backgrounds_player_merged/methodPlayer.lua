@@ -2,18 +2,17 @@
 ---@omw-context player
 local I = require("openmw.interfaces")
 local self = require("openmw.self")
-local async = require("openmw.async")
 local core = require("openmw.core")
-local storage = require("openmw.storage")
 local types = require("openmw.types")
-
-local settingsCache = require("scripts.BoonsAndBurdens.utils.settingsCache")
+local time = require("openmw_aux.time")
 
 local l10n = core.l10n("BoonsAndBurdens")
-local settings = settingsCache.new(
-    storage.globalSection("SettingsBoonsAndBurdens_methodPlayer"),
-    async
-)
+local rolePeriod = 3 * time.day
+
+local activeModifiers = {}
+local damageTargets = {}
+local skillStats = {}
+local nextRoleTime
 
 local function shuffle(list)
     for i = #list, 2, -1 do
@@ -73,26 +72,85 @@ local function getRoleModifiers()
     }, selectedMajor[1]
 end
 
-local function applyRoleModifiers(modifiers, direction)
-    for _, entry in ipairs(modifiers or {}) do
-        local skill = self.type.stats.skills[entry.skill](self)
-        skill.modifier = skill.modifier + entry.amount * direction
+local function getSkill(skillName)
+    local stat = skillStats[skillName]
+    if not stat then
+        stat = self.type.stats.skills[skillName](self)
+        skillStats[skillName] = stat
+    end
+    return stat
+end
+
+local function enforceDamage()
+    for skillName, target in pairs(damageTargets) do
+        local stat = getSkill(skillName)
+        if stat.damage < target then
+            stat.damage = target
+        end
     end
 end
 
-local roleChanged
-roleChanged = async:registerTimerCallback("BaB_methodPlayer_changeRole", function(previousModifiers)
-    applyRoleModifiers(previousModifiers, -1)
+local function applyModifiers(modifiers)
+    for _, entry in ipairs(modifiers or {}) do
+        local stat = getSkill(entry.skill)
+        if entry.amount > 0 then
+            stat.modifier = stat.modifier + entry.amount
+        else
+            local damage = -entry.amount
+            local target = (damageTargets[entry.skill] or 0) + damage
+            damageTargets[entry.skill] = target
+            if stat.damage < target then
+                stat.damage = target
+            end
+        end
+    end
+end
+
+local function removeModifiers(modifiers)
+    for _, entry in ipairs(modifiers or {}) do
+        local stat = getSkill(entry.skill)
+        if entry.amount > 0 then
+            stat.modifier = stat.modifier - entry.amount
+        else
+            local damage = -entry.amount
+            stat.damage = math.max(0, stat.damage - damage)
+            local remaining = (damageTargets[entry.skill] or damage) - damage
+            if remaining > 0 then
+                damageTargets[entry.skill] = remaining
+            else
+                damageTargets[entry.skill] = nil
+            end
+        end
+    end
+end
+
+local function changeRole()
+    removeModifiers(activeModifiers)
 
     local modifiers, leadingRole = getRoleModifiers()
-    applyRoleModifiers(modifiers, 1)
+    applyModifiers(modifiers)
+    activeModifiers = modifiers
 
     self:sendEvent("ShowMessage", {
         message = l10n("msg_methodActor_" .. leadingRole)
     })
+end
 
-    async:newGameTimer(settings.rolePeriod, roleChanged, modifiers)
-end)
+local function startRoleLoop()
+    if not nextRoleTime then
+        nextRoleTime = core.getGameTime() + rolePeriod
+    end
+
+    time.runRepeatedly(function()
+        enforceDamage()
+
+        local now = core.getGameTime()
+        if now < nextRoleTime then return end
+
+        changeRole()
+        nextRoleTime = now + rolePeriod
+    end, 1 * time.second)
+end
 
 I.CharacterTraits.addTrait {
     id = "BaB_methodPlayer",
@@ -118,7 +176,41 @@ I.CharacterTraits.addTrait {
 
         local personality = self.type.stats.attributes.personality(self)
         personality.base = personality.base + 5
-
-        async:newGameTimer(settings.rolePeriod, roleChanged)
     end,
+    onLoad = function()
+        startRoleLoop()
+    end,
+}
+
+local function onSave()
+    return {
+        modifiers = activeModifiers,
+        nextRoleTime = nextRoleTime,
+    }
+end
+
+local function onLoad(data)
+    data = data or {}
+    activeModifiers = {}
+    damageTargets = {}
+
+    for _, entry in ipairs(data.modifiers or {}) do
+        activeModifiers[#activeModifiers + 1] = {
+            skill = entry.skill,
+            amount = entry.amount,
+        }
+        if entry.amount < 0 then
+            damageTargets[entry.skill] = (damageTargets[entry.skill] or 0) - entry.amount
+        end
+    end
+
+    nextRoleTime = data.nextRoleTime
+    enforceDamage()
+end
+
+return {
+    engineHandlers = {
+        onLoad = onLoad,
+        onSave = onSave,
+    },
 }

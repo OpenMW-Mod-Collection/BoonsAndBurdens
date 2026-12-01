@@ -1,5 +1,3 @@
-MENU: scripts/BoonsAndBurdens/utils/time.lua
-
 MENU: scripts/BoonsAndBurdens/settingsMenu.lua
 GLOBAL: scripts/BoonsAndBurdens/settingsGlobal.lua
 

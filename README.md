@@ -200,8 +200,6 @@ You were never trained in anything. You were hired to be whoever the play needed
   - Four random minor skills: two get +20 and two get -20
   - Three random miscellaneous skills get +30
 
-> Note: Role change period can be changed in the settings.
-
 </details>
 
 ## Requirements
