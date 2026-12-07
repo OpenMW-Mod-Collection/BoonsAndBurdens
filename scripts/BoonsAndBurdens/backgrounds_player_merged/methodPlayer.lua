@@ -12,7 +12,7 @@ local rolePeriod = 3 * time.day
 local activeModifiers = {}
 local damageTargets = {}
 local skillStats = {}
-local nextRoleTime
+local nextRoleTime = 0
 
 local function shuffle(list)
     for i = #list, 2, -1 do
@@ -137,10 +137,6 @@ local function changeRole()
 end
 
 local function startRoleLoop()
-    if not nextRoleTime then
-        nextRoleTime = core.getGameTime() + rolePeriod
-    end
-
     time.runRepeatedly(function()
         enforceDamage()
 
@@ -205,7 +201,7 @@ local function onLoad(data)
         end
     end
 
-    nextRoleTime = data.nextRoleTime
+    nextRoleTime = data.nextRoleTime or nextRoleTime
     enforceDamage()
 end
 
