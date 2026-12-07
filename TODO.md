@@ -1,11 +1,3 @@
-## House Fool
-
-Nobody remembers who first bought you. It was a man who liked a quiet laugh at his table while his guests discussed things best not repeated. You learned the job quickly: be loud, be harmless, and be furniture. Men say anything in front of a fool, including the names of the people they intend to have killed. After enough dinners that ended with a body in the cellar, laughing became the only sane response. You never quite stopped. Silence has felt wrong ever since, because a room with no audience is a room where something is about to happen to you.
-
-- +10 Speechcraft and Acrobatics
-- For each non-hostile NPC nearby (up to 5): +3 Sneak, Speechcraft and Personality
-- With nobody nearby: -10 Willpower and -10 Sneak
-
 ## Sugar-Paid
 
 The troupe never paid in coin. They paid in moon sugar, because it was cheaper and because a fool who’s bright and fast on stage doesn’t ask about wages. The highs were for the audience, and the crashes you kept for yourself. A decade on, the troupe is long gone, but your body still runs on its schedule.

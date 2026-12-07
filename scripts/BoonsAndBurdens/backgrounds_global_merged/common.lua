@@ -36,11 +36,16 @@ local function modBounty(data)
     data.player.type.setCrimeLevel(data.player, currBounty + data.amount)
 end
 
+local function setScale(data)
+    data.object:setScale(data.scale)
+end
+
 return {
     eventHandlers = {
         BoonsAndBurdens_dropItems = dropItems,
         BoonsAndBurdens_addItems = addItems,
         BoonsAndBurdens_detachScript = detachScript,
         BoonsAndBurdens_modBounty = modBounty,
+        BoonsAndBurdens_setScale = setScale,
     }
 }

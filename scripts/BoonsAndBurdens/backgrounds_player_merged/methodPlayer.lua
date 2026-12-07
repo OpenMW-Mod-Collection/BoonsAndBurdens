@@ -165,10 +165,11 @@ I.CharacterTraits.addTrait {
         "whatever the last one knew.\n" ..
         "\n" ..
         "+5 Intelligence and Personality\n" ..
-        "> Every 3 game days, the role changes:\n" ..
-        "   > Two random major skills: one +20 and one -20\n" ..
-        "   > Four random minor skills: two +20 and two -20\n" ..
-        "   > Three random miscellaneous skills: +30"
+        "> Every 3 game days, you change your role\n" ..
+        "\n" ..
+        "> Two random major skills: one +20 and one -20\n" ..
+        "> Four random minor skills: two +20 and two -20\n" ..
+        "> Three random miscellaneous skills: +30"
     ),
     doOnce = function()
         local intelligence = self.type.stats.attributes.intelligence(self)

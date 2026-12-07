@@ -2,7 +2,8 @@
 
 ## 3.1
 
-- Added Method Player TODO: test it
+- Added Method Player
+- Added Flipped a Wizard
 - Updated the dependency checker script
 - Removed all GOTO statements
 - Mod now requires Follower Detection Util version 3.0 or newer
