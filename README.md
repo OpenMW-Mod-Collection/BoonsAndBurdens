@@ -200,6 +200,12 @@ You were never trained in anything. You were hired to be whoever the play needed
   - Four random minor skills: two get +20 and two get -20
   - Three random miscellaneous skills get +30
 
+### Flipped a Wizard
+
+You were sitting in a tavern one day, drowning your sorrows in alcohol. Suddenly, a wizard walks in, sits down next to you, and starts spinning yarns about his adventures. Five minutes pass, then 15, 30, an hour... and he just keeps on rattling on and on and on. At some point, your patience finally snapped, and you told him to shut his trap. Naturally, he took offense. Now, you've got a whole bunch of stories of your own - plenty to keep you telling tales to your heart's content.
+
+- You are comically small
+
 </details>
 
 ## Requirements
